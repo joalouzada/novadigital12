@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Digital | Hardware de Alta Performance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Fundo com Gradientes Glow Neon */
+        .glow-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(16, 185, 129, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(6, 182, 212, 0.05) 0%, transparent 40%);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(16, 185, 129, 0.4);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .metric-card-highlight {
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.05);
+        }
+
+        .product-image-glow {
+            filter: drop-shadow(0 0 15px rgba(16, 185, 129, 0.2));
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        [x-cloak] { display: none !important; }
+
+        input {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+        }
+        input:focus { border-color: #10b981 !important; outline: none; }
+    </style>
+</head>
+<body x-data="shopHandler()">
+
+    <div class="glow-bg"></div>
+
+    <!-- NAVBAR -->
+    <nav class="py-6 px-8 flex justify-between items-center max-w-7xl mx-auto border-b border-white/5 sticky top-0 bg-black/60 backdrop-blur-md z-50">
+        <div class="text-2xl font-extrabold tracking-tighter uppercase italic">
+            NOVA<span class="text-gradient">DIGITAL</span>
+        </div>
+        <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-400">
+            <a href="#produtos" class="hover:text-white transition text-white">Produtos</a>
+            <a href="#depoimentos" class="hover:text-white transition">Depoimentos</a>
+            <a href="https://w.app/il0r1k" target="_blank" class="hover:text-emerald-400 transition">Suporte</a>
+        </div>
+        <a href="https://w.app/rspbbk" target="_blank" class="text-xs bg-white/10 px-4 py-2 rounded-full hover:bg-white/20 transition border border-white/10 tracking-wide font-bold uppercase">WhatsApp Direto</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-20 pb-32 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-12 md:mb-0" data-aos="fade-right">
+                <span class="inline-block px-4 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-bold mb-6 tracking-widest uppercase border border-emerald-500/20">Alta Performance</span>
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight uppercase tracking-tighter italic">
+                    Hardware de <br>
+                    <span class="text-gradient italic">Elite</span>
+                </h1>
+                <p class="text-gray-400 text-lg mb-10 max-w-lg leading-relaxed">
+                    A solução definitiva para o seu setup. Hardware de ponta com redirecionamento inteligente para cada setor.
+                </p>
+                <a href="#produtos" class="btn-primary px-10 py-4 rounded-xl font-bold text-lg inline-block text-white shadow-lg shadow-emerald-500/20 uppercase tracking-widest text-sm">
+                    Explorar Produtos
+                </a>
+            </div>
+            <div class="md:w-1/2 relative text-right" data-aos="fade-left">
+                <div class="absolute -inset-4 bg-emerald-500/20 blur-3xl rounded-full"></div>
+                <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&q=80&w=800" class="relative rounded-2xl border border-white/10 product-image-glow inline-block shadow-2xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="produtos" class="py-24 px-6 bg-black/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl font-bold mb-4 uppercase tracking-tighter italic text-gradient">Catálogo de Hardware</h2>
+                <div class="h-1 w-20 bg-emerald-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <template x-for="product in products" :key="product.id">
+                    <div class="glass-card p-6 rounded-3xl flex flex-col h-full border-white/5" data-aos="fade-up">
+                        <div class="h-48 mb-6 overflow-hidden rounded-2xl bg-black/40 flex items-center justify-center p-4">
+                            <img :src="product.image" :alt="product.name" class="max-h-full object-contain product-image-glow">
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-white uppercase tracking-tight" x-text="product.name"></h3>
+                        <p class="text-emerald-400 font-bold text-2xl mb-4" x-text="formatPrice(product.price)"></p>
+                        <p class="text-gray-400 text-sm mb-8 flex-grow leading-relaxed" x-text="product.desc"></p>
+                        
+                        <button @click="openCheckout(product)" class="w-full py-4 border border-emerald-500/30 rounded-xl font-bold text-center text-emerald-400 hover:bg-emerald-500 hover:text-white transition duration-500 text-[10px] uppercase tracking-[0.2em]">
+                            Consultar Disponibilidade
+                        </button>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL CHECKOUT -->
+    <div x-show="modalOpen" class="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-black/95 backdrop-blur-md" x-cloak x-transition>
+        <div class="glass-card w-full max-w-md p-8 rounded-[2rem] border-emerald-500/20" @click.away="modalOpen = false">
+            <h3 class="text-2xl font-bold mb-2">Quase lá!</h3>
+            <p class="text-gray-400 text-sm mb-6">Preencha seus dados para iniciar o atendimento.</p>
+            
+            <div class="bg-emerald-500/5 p-4 rounded-2xl mb-8 flex items-center border border-emerald-500/10 text-left">
+                <img :src="selectedProduct.image" class="w-16 h-16 object-contain mr-4 product-image-glow">
+                <div>
+                    <div class="font-bold text-white text-sm uppercase" x-text="selectedProduct.name"></div>
+                    <div class="text-emerald-400 font-bold" x-text="formatPrice(selectedProduct.price)"></div>
+                </div>
+            </div>
+
+            <div class="space-y-5 mb-8 text-left">
+                <div>
+                    <label class="block text-[10px] uppercase tracking-widest font-black mb-2 text-gray-500">Seu Nome</label>
+                    <input type="text" x-model="userName" placeholder="Ex: Carlos Silva" class="w-full rounded-xl px-4 py-4 text-white text-sm">
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase tracking-widest font-black mb-2 text-gray-500">Seu WhatsApp</label>
+                    <input type="text" x-model="userPhone" placeholder="(00) 00000-0000" class="w-full rounded-xl px-4 py-4 text-white text-sm">
+                </div>
+            </div>
+
+            <button @click="finalizeOrder()" class="w-full btn-primary py-4 rounded-xl font-bold text-sm uppercase tracking-widest text-white shadow-lg shadow-emerald-500/20">
+                Finalizar via WhatsApp
+            </button>
+            <button @click="modalOpen = false" class="w-full text-gray-500 text-[10px] font-bold uppercase mt-4 hover:text-white transition tracking-widest">Voltar ao catálogo</button>
+        </div>
+    </div>
+
+    <!-- SEÇÃO DEPOIMENTOS E RODAPÉ (Preservados conforme imagem anterior) -->
+    <section id="depoimentos" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 text-center">
+                <div class="glass-card py-12 rounded-2xl border-white/5"><div class="text-4xl font-bold text-cyan-400">+1.200</div><div class="text-[10px] text-gray-500 font-bold uppercase tracking-[0.2em]">Clientes Atendidos</div></div>
+                <div class="glass-card py-12 rounded-2xl metric-card-highlight"><div class="text-4xl font-bold text-emerald-400">4.8/5</div><div class="text-[10px] text-gray-500 font-bold uppercase tracking-[0.2em]">Avaliação Média</div></div>
+                <div class="glass-card py-12 rounded-2xl border-white/5"><div class="text-4xl font-bold text-cyan-400">100%</div><div class="text-[10px] text-gray-500 font-bold uppercase tracking-[0.2em]">Seguro</div></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card p-8 rounded-2xl border-white/5">
+                    <div class="flex items-center mb-6"><img src="https://i.pravatar.cc/150?u=1" class="w-12 h-12 rounded-full border-2 border-emerald-500/50 mr-4"><div><h4 class="text-sm font-bold">Carlos Henrique</h4><p class="text-[10px] text-gray-500 uppercase">Rio de Janeiro</p></div></div>
+                    <div class="text-yellow-500 text-[8px] mb-4 tracking-widest text-left">★★★★★</div>
+                    <p class="text-gray-400 text-sm italic font-light text-left">"Produto chegou rápido e funcionando perfeitamente."</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl border-white/5">
+                    <div class="flex items-center mb-6"><img src="https://i.pravatar.cc/150?u=2" class="w-12 h-12 rounded-full border-2 border-emerald-500/50 mr-4"><div><h4 class="text-sm font-bold">Mariana Souza</h4><p class="text-[10px] text-gray-500 uppercase">São Paulo</p></div></div>
+                    <div class="text-yellow-500 text-[8px] mb-4 tracking-widest text-left">★★★★★</div>
+                    <p class="text-gray-400 text-sm italic font-light text-left">"Comprei a memória RAM e meu computador ficou muito mais rápido."</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl border-white/5">
+                    <div class="flex items-center mb-6"><img src="https://i.pravatar.cc/150?u=3" class="w-12 h-12 rounded-full border-2 border-emerald-500/50 mr-4"><div><h4 class="text-sm font-bold">Lucas Almeida</h4><p class="text-[10px] text-gray-500 uppercase">Belo Horizonte</p></div></div>
+                    <div class="text-yellow-500 text-[8px] mb-4 tracking-widest text-left">★★★★★</div>
+                    <p class="text-gray-400 text-sm italic font-light text-left">"Ótimos preços e suporte direto no WhatsApp."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 px-8 border-t border-white/5 bg-black">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 text-left">
+            <div class="md:col-span-5">
+                <div class="text-2xl font-extrabold tracking-tighter uppercase italic mb-6">NOVA<span class="text-gradient italic">DIGITAL</span></div>
+                <p class="text-gray-500 text-sm leading-relaxed max-w-xs">A solução definitiva em hardware de alta performance. Atendimento ágil, entrega segura.</p>
+            </div>
+            <div class="md:col-span-3">
+                <h5 class="text-[10px] font-black uppercase tracking-[0.2em] text-white mb-6">Atendimento</h5>
+                <ul class="space-y-4 text-gray-500 text-sm">
+                    <li><a href="https://w.app/9gdsqy" class="hover:text-emerald-400 transition">WhatsApp Vendas</a></li>
+                    <li><a href="https://w.app/il0r1k" class="hover:text-emerald-400 transition">Suporte Técnico</a></li>
+                </ul>
+            </div>
+            <div class="md:col-span-4">
+                <h5 class="text-[10px] font-black uppercase tracking-[0.2em] text-white mb-6">Diferenciais</h5>
+                <ul class="space-y-4 text-gray-500 text-sm italic"><li>✔️ Garantia de Qualidade</li><li>✔️ Entrega Rápida</li></ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        function shopHandler() {
+            return {
+                modalOpen: false,
+                showSuccess: false,
+                userName: '',
+                userPhone: '',
+                selectedProduct: {},
+                
+                // --- AQUI VOCÊ ALTERA OS LINKS E MENSAGENS INDIVIDUALMENTE ---
+                products: [
+                    { 
+                        id: 1, name: 'Teclado de Escritório', price: 129.90, desc: 'Teclado confortável com teclas macias e resposta silenciosa.', 
+                        image: 'https://images.pexels.com/photos/1714208/pexels-photo-1714208.jpeg?auto=compress&cs=tinysrgb&w=600',
+                        link: 'https://w.app/rvbvac', // <-- Link do Teclado
+                        baseMsg: 'Olá, gostaria de saber se o Teclado de Escritório está disponível.' 
+                    },
+                    { 
+                        id: 2, name: 'Mouse Óptico', price: 79.90, desc: 'Precisão estável e pegada ergonômica para navegação ágil.', 
+                        image: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&q=80&w=400',
+                        link: 'https://w.app/fcnb5o', // <-- Link do Mouse
+                        baseMsg: 'Olá, gostaria de saber se o Mouse Óptico está disponível.' 
+                    },
+                    { 
+                        id: 3, name: 'Mouse Pad Antiderrapante', price: 49.90, desc: 'Superfície otimizada para movimentos suaves.', 
+                        image: 'https://images.unsplash.com/photo-1629429408209-1f912961dbd8?auto=format&fit=crop&q=80&w=400',
+                        link: 'https://w.app/ctlybn', 
+                        baseMsg: 'Olá, gostaria de saber se o Mouse Pad está disponível.' 
+                    },
+                    { 
+                        id: 4, name: 'Monitor 24” Full HD', price: 899.90, desc: 'Tela ampla com cores vibrantes e nitidez ideal.', 
+                        image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&q=80&w=400',
+                        link: 'https://w.app/udksmr', 
+                        baseMsg: 'Olá, gostaria de saber se o Monitor 24” Full HD está disponível.' 
+                    },
+                    { 
+                        id: 5, name: 'Memória RAM 8GB DDR4', price: 189.90, desc: 'Aumente o desempenho do seu computador.', 
+                        image: 'https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&q=80&w=400',
+                        link: 'https://w.app/2um068', 
+                        baseMsg: 'Olá, gostaria de confirmar a disponibilidade da Memória RAM 8GB.' 
+                    },
+                    { 
+                        id: 6, name: 'Memória RAM 16GB DDR4', price: 329.90, desc: 'Ideal para multitarefas intensas.', 
+                        image: 'https://images.unsplash.com/photo-1541029071515-84cc54f84dc5?auto=format&fit=crop&q=80&w=400',
+                        link: 'https://w.app/s8avod', 
+                        baseMsg: 'Olá, gostaria de saber se a Memória RAM 16GB está disponível.' 
+                    },
+                    { 
+                        id: 7, name: 'SSD 240GB', price: 199.90, desc: 'Inicialização rápida e carregamento ágil.', 
+                        image: 'https://images.unsplash.com/photo-1597872200370-499df5d44d7d?auto=format&fit=crop&q=80&w=400',
+                        link: 'https://w.app/cvnvt0', 
+                        baseMsg: 'Olá, gostaria de saber se o SSD 240GB está disponível.' 
+                    },
+                    { 
+                        id: 8, name: 'SSD 480GB', price: 329.90, desc: 'Alta velocidade com espaço ampliado.', 
+                        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=400',
+                        link: 'https://w.app/4g6ex9', 
+                        baseMsg: 'Olá, gostaria de verificar se o SSD 480GB está disponível.' 
+                    },
+                    { 
+                        id: 9, name: 'HD 1TB', price: 279.90, desc: 'Amplo armazenamento para documentos e fotos.', 
+                        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2Op-LQ6PRCKvL3cWwGop3a-AN9OoWldtBQQ&s',
+                        link: 'https://w.app/ye3w2v', 
+                        baseMsg: 'Olá, gostaria de saber se o HD 1TB está disponível.' 
+                    }
+                ],
+
+                formatPrice(val) {
+                    return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
+                },
+                openCheckout(product) {
+                    this.selectedProduct = product;
+                    this.modalOpen = true;
+                },
+                finalizeOrder() {
+                    if(!this.userName || !this.userPhone) {
+                        alert("Preencha todos os campos."); return;
+                    }
+                    // Captura o link individual do produto selecionado
+                    const targetLink = this.selectedProduct.link;
+                    const fullMessage = `${this.selectedProduct.baseMsg}\n\nCliente: ${this.userName}\nTelefone: ${this.userPhone}`;
+                    
+                    // Constrói a URL final enviando para o link específico do produto
+                    window.open(`${targetLink}?text=${encodeURIComponent(fullMessage)}`, '_blank');
+                    
+                    this.modalOpen = false;
+                    this.showSuccess = true;
+                    setTimeout(() => { this.showSuccess = false; }, 3000);
+                },
+                init() {
+                    AOS.init({ duration: 1000, once: true });
+                }
+            }
+        }
+    </script>
+</body>
+</html>
